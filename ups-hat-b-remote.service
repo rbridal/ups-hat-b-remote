@@ -1,0 +1,18 @@
+[Unit]
+Description=Waveshare UPS HAT (B) Remote
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=grok
+Group=grok
+SupplementaryGroups=i2c dialout
+WorkingDirectory=/opt/ups-hat-b-remote
+ExecStart=/opt/ups-hat-b-remote/venv/bin/python /opt/ups-hat-b-remote/agent.py /opt/ups-hat-b-remote/config.yaml
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
